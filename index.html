@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StartupOS — Founder HQ</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26334d;--text:#edf2ff;--muted:#9aa9c3;--green:#48d597;--blue:#82aaff;--amber:#ffc66d;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#101a2b);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{padding:26px max(22px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:13px}
+main{max-width:1180px;margin:26px auto;padding:0 20px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 15px}h3{font-size:15px;margin:0 0 6px}
+button,.btn{background:var(--green);color:#062016;border:0;padding:10px 14px;border-radius:9px;font-weight:750;cursor:pointer;text-decoration:none}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#42212b;color:#ffdce2}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted)}.tab.active{background:#1b3b36;color:var(--green);border-color:#2c715c}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+.card{background:rgba(18,26,45,.94);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px;min-width:0}
+.metric{font-size:27px;font-weight:800;margin-top:7px}.muted{color:var(--muted)}.green{color:var(--green)}.amber{color:var(--amber)}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;background:#0c1425;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);font:inherit}textarea{min-height:80px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.item{border-top:1px solid var(--line);padding:13px 0}.item:first-child{border-top:0}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#1c2b43;color:var(--blue);font-size:11px}
+a{color:var(--blue)}.progress{height:8px;background:#25314a;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.hidden{display:none}.note{border-left:3px solid var(--amber);padding:10px 13px;background:#29251d;border-radius:7px;color:#f5d9a7;font-size:13px}
+footer{color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:520px){.grid,.formgrid{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Startup<span>OS</span></div><div class="sub">Founder headquarters · India-first · ₹0-first</div></div><div class="row"><span class="pill" id="lastUpdated">Loading data…</span><button class="secondary" onclick="exportData()">Export backup</button></div></header>
+<main>
+<section class="hero"><div><h1>Build a business, not just an app.</h1><div class="muted">Your evidence, experiments, customers and revenue in one place.</div></div><div class="row"><button onclick="showTab('ideas')">+ Add opportunity</button></div></section>
+<div class="note">Research headlines are market signals, not proof of demand. Do not build until you have interviewed real buyers and tested willingness to pay.</div>
+<nav class="tabs">
+<button class="tab active" data-tab="overview" onclick="showTab('overview')">Overview</button>
+<button class="tab" data-tab="ideas" onclick="showTab('ideas')">Opportunity Lab</button>
+<button class="tab" data-tab="radar" onclick="showTab('radar')">Market Radar</button>
+<button class="tab" data-tab="customers" onclick="showTab('customers')">Customer Validation</button>
+<button class="tab" data-tab="revenue" onclick="showTab('revenue')">Revenue</button>
+</nav>
+<section id="overview" class="view">
+<div class="grid">
+<div class="card"><div class="muted">Monthly revenue</div><div class="metric" id="mRevenue">₹0</div><div class="sub">Target: ₹30,000</div></div>
+<div class="card"><div class="muted">Paying customers</div><div class="metric" id="mCustomers">0</div><div class="sub">Actual paying accounts</div></div>
+<div class="card"><div class="muted">Customer interviews</div><div class="metric" id="mInterviews">0</div><div class="sub">Target: 15</div></div>
+<div class="card"><div class="muted">Shortlisted ideas</div><div class="metric" id="mIdeas">0</div><div class="sub">Score ≥ 70</div></div>
+</div>
+<div class="two">
+<div class="card"><h2>90-day founder priorities</h2><div id="priorities"></div></div>
+<div class="card"><h2>Founder rule</h2><p>Problem first. Buyer second. Product third.</p><p class="muted">Your first milestone is not an app launch. It is evidence that a specific buyer will pay to solve a recurring problem.</p><button class="secondary" onclick="showTab('customers')">Record an interview</button></div>
+</div>
+</section>
+<section id="ideas" class="view hidden">
+<div class="two"><div class="card"><h2>Add an opportunity</h2>
+<form id="ideaForm"><label>Idea / problem statement</label><input name="name" required placeholder="e.g. Missed enquiry follow-ups at coaching centres">
+<div class="formgrid"><div><label>Customer / buyer</label><input name="buyer" placeholder="Coaching centre owner"></div><div><label>Sector</label><input name="sector" placeholder="Education"></div></div>
+<label>Evidence / source / interview notes</label><textarea name="evidence" placeholder="What did you observe? Add source links or interview findings."></textarea>
+<div class="formgrid"><div><label>Problem severity (0–20)</label><input name="severity" type="number" min="0" max="20" value="10"></div><div><label>Willingness to pay (0–20)</label><input name="wtp" type="number" min="0" max="20" value="5"></div><div><label>Competitor gap (0–15)</label><input name="gap" type="number" min="0" max="15" value="7"></div><div><label>Customer access (0–15)</label><input name="access" type="number" min="0" max="15" value="7"></div><div><label>Build feasibility (0–10)</label><input name="build" type="number" min="0" max="10" value="7"></div><div><label>Recurring revenue (0–10)</label><input name="recurring" type="number" min="0" max="10" value="6"></div><div><label>Low-cost feasibility (0–10)</label><input name="cost" type="number" min="0" max="10" value="8"></div></div><p><button type="submit">Save and score idea</button></p></form></div>
+<div class="card"><h2>Scoring guide</h2><p><b>75–100:</b> Validate seriously</p><p><b>60–74:</b> Research further</p><p><b>Below 60:</b> Weak candidate</p><p class="muted">Scores are founder hypotheses until supported by customer evidence. A high score does not equal product-market fit.</p></div></div>
+<div class="card"><h2>Opportunity pipeline</h2><div id="ideaList"></div></div>
+</section>
+<section id="radar" class="view hidden">
+<div class="card"><h2>Daily market signals</h2><p class="muted">Collected from public RSS feeds by the scheduled GitHub workflow. Review the original source before drawing conclusions.</p><div id="signalList">No signals yet. Run the workflow after publishing the repository.</div></div>
+</section>
+<section id="customers" class="view hidden">
+<div class="two"><div class="card"><h2>Record customer interview</h2><form id="interviewForm"><label>Person / organisation (use a non-sensitive label)</label><input name="person" required placeholder="e.g. Coaching centre owner 01"><label>Customer segment</label><input name="segment" placeholder="Independent coaching centres"><label>Problem described in their own words</label><textarea name="problem" required></textarea><label>Current workaround</label><textarea name="workaround"></textarea><label>Buying signal</label><select name="signal"><option>Not established</option><option>Asked for demo</option><option>Requested proposal</option><option>Discussed price</option><option>Committed to paid pilot</option><option>Paid</option></select><label>Follow-up / next action</label><input name="next" placeholder="Follow up next week"><button type="submit">Save interview</button></form></div><div class="card"><h2>Validation standards</h2><p>Strong evidence: repeated pain, existing spending, a requested proposal, paid pilot or payment.</p><p>Weak evidence: “nice idea”, survey likes, friends saying they would use it.</p><p class="muted">Ask about the last time the problem happened, its cost, current process and who controls the budget.</p></div></div>
+<div class="card"><h2>Interview log</h2><div id="interviewList"></div></div>
+</section>
+<section id="revenue" class="view hidden">
+<div class="two"><div class="card"><h2>Record payment / customer</h2><form id="saleForm"><label>Customer label</label><input name="customer" required placeholder="Customer 01"><label>Product / plan</label><input name="plan" placeholder="Starter plan"><div class="formgrid"><div><label>Monthly amount (₹)</label><input name="amount" type="number" min="0" required></div><div><label>Status</label><select name="status"><option>Paid</option><option>Trial</option><option>Pending</option><option>Churned</option></select></div></div><label>Payment date</label><input name="date" type="date"><button type="submit">Save customer</button></form></div><div class="card"><h2>Revenue target</h2><div class="metric green" id="revProgress">0%</div><div class="progress"><i id="revBar" style="width:0%"></i></div><p class="muted">Count only recurring revenue from active paying customers as MRR. Do not count one-time setup fees as MRR.</p></div></div>
+<div class="card"><h2>Customer revenue ledger</h2><div id="saleList"></div></div>
+</section>
+<footer>StartupOS v1 · Data is stored in this browser. Use Export backup regularly. Public research feed data is updated by GitHub Actions when configured.</footer>
+</main>
+<script>
+const KEY='startupos_v1_data';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"ideas":[],"interviews":[],"sales":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+function score(x){return ['severity','wtp','gap','access','build','recurring','cost'].reduce((a,k)=>a+Number(x[k]||0),0)}
+function render(){
+ const active=db.sales.filter(x=>x.status==='Paid');const mrr=active.reduce((a,x)=>a+Number(x.amount||0),0);
+ document.getElementById('mRevenue').textContent=money(mrr);document.getElementById('mCustomers').textContent=active.length;document.getElementById('mInterviews').textContent=db.interviews.length;document.getElementById('mIdeas').textContent=db.ideas.filter(x=>score(x)>=70).length;
+ document.getElementById('priorities').innerHTML=['Interview 15 potential buyers','Identify one repeated, costly problem','Obtain evidence of willingness to pay','Build only the smallest useful MVP','Get the first paying customer'].map((x,i)=>`<div class="item"><span class="pill">Step ${i+1}</span> ${x}</div>`).join('');
+ document.getElementById('ideaList').innerHTML=db.ideas.length?db.ideas.slice().reverse().map((x,i)=>`<div class="item"><div class="row"><b>${esc(x.name)}</b><span class="pill">${score(x)}/100</span></div><div class="muted">${esc(x.buyer)} · ${esc(x.sector)}</div><p>${esc(x.evidence)}</p><button class="secondary" onclick="del('ideas',${db.ideas.length-1-i})">Delete</button></div>`).join(''):'No ideas saved yet.';
+ document.getElementById('interviewList').innerHTML=db.interviews.length?db.interviews.slice().reverse().map((x,i)=>`<div class="item"><b>${esc(x.person)}</b> <span class="pill">${esc(x.signal)}</span><div class="muted">${esc(x.segment)}</div><p>${esc(x.problem)}</p><small class="muted">Workaround: ${esc(x.workaround)} · Next: ${esc(x.next)}</small><p><button class="secondary" onclick="del('interviews',${db.interviews.length-1-i})">Delete</button></p></div>`).join(''):'No interviews recorded yet.';
+ document.getElementById('saleList').innerHTML=db.sales.length?db.sales.slice().reverse().map((x,i)=>`<div class="item"><b>${esc(x.customer)}</b> · ${money(x.amount)}/month <span class="pill">${esc(x.status)}</span><div class="muted">${esc(x.plan)} · ${esc(x.date)}</div><button class="secondary" onclick="del('sales',${db.sales.length-1-i})">Delete</button></div>`).join(''):'No customers recorded yet.';
+ const pct=Math.min(100,mrr/30000*100);document.getElementById('revProgress').textContent=pct.toFixed(1)+'%';document.getElementById('revBar').style.width=pct+'%';
+}
+function del(k,i){if(confirm('Delete this record?')){db[k].splice(i,1);save()}}
+document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));db.ideas.push(x);e.target.reset();save()});
+document.getElementById('interviewForm').addEventListener('submit',e=>{e.preventDefault();db.interviews.push(Object.fromEntries(new FormData(e.target)));e.target.reset();save()});
+document.getElementById('saleForm').addEventListener('submit',e=>{e.preventDefault();db.sales.push(Object.fromEntries(new FormData(e.target)));e.target.reset();save()});
+async function loadSignals(){try{const r=await fetch('./data/signals.json?'+Date.now());if(!r.ok)throw 0;const d=await r.json();document.getElementById('lastUpdated').textContent=d.updated_at?'Feed: '+new Date(d.updated_at).toLocaleString():'Feed loaded';document.getElementById('signalList').innerHTML=(d.items||[]).map(x=>`<div class="item"><span class="pill">${esc(x.topic)}</span><h3><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><div class="muted">${esc(x.source)} · ${esc(x.published||'')}</div><p>${esc(x.summary||'')}</p></div>`).join('')||'No current signals.'}catch(e){document.getElementById('lastUpdated').textContent='Feed not configured';document.getElementById('signalList').textContent='Publish the repository and run the Market Radar workflow to collect the first signals.'}}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='startupos-backup.json';a.click();URL.revokeObjectURL(a.href)}
+render();loadSignals();
+</script>
+</body></html>
