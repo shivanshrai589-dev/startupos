@@ -34,6 +34,7 @@ footer{color:var(--muted);font-size:12px;margin-top:25px}
 <button class="tab active" data-tab="overview" onclick="showTab('overview')">Overview</button>
 <button class="tab" data-tab="ideas" onclick="showTab('ideas')">Opportunity Lab</button>
 <button class="tab" data-tab="radar" onclick="showTab('radar')">Market Radar</button>
+<button class="tab" data-tab="brief" onclick="showTab('brief')">Daily Intelligence</button>
 <button class="tab" data-tab="customers" onclick="showTab('customers')">Customer Validation</button>
 <button class="tab" data-tab="revenue" onclick="showTab('revenue')">Revenue</button>
 </nav>
@@ -61,6 +62,14 @@ footer{color:var(--muted);font-size:12px;margin-top:25px}
 <section id="radar" class="view hidden">
 <div class="card"><h2>Daily market signals</h2><p class="muted">Collected from public RSS feeds by the scheduled GitHub workflow. Review the original source before drawing conclusions.</p><div id="signalList">No signals yet. Run the workflow after publishing the repository.</div></div>
 </section>
+
+<section id="brief" class="view hidden">
+<div class="card"><div class="row" style="justify-content:space-between"><div><h2>Daily opportunity intelligence</h2><p class="muted">A fast, rules-based screening report from public India-focused market signals. It helps choose what to validate; it does not prove demand.</p></div><span class="pill" id="reportUpdated">Waiting for report</span></div><h3 id="reportHeadline">Loading daily report…</h3><p id="reportSummary" class="muted"></p></div>
+<div class="two"><div class="card"><h2>Recurring problem themes</h2><div id="themeList">Loading…</div></div><div class="card"><h2>Recommended founder actions</h2><div id="actionList">Loading…</div></div></div>
+<div class="card"><h2>Highest-priority signals</h2><div id="topSignals">Loading…</div></div>
+<div class="two"><div class="card"><h2>How an idea gets disproved</h2><div id="disproofList"></div></div><div class="card"><h2>Report limitations</h2><div id="limitsList"></div></div></div>
+</section>
+
 <section id="customers" class="view hidden">
 <div class="two"><div class="card"><h2>Record customer interview</h2><form id="interviewForm"><label>Person / organisation (use a non-sensitive label)</label><input name="person" required placeholder="e.g. Coaching centre owner 01"><label>Customer segment</label><input name="segment" placeholder="Independent coaching centres"><label>Problem described in their own words</label><textarea name="problem" required></textarea><label>Current workaround</label><textarea name="workaround"></textarea><label>Buying signal</label><select name="signal"><option>Not established</option><option>Asked for demo</option><option>Requested proposal</option><option>Discussed price</option><option>Committed to paid pilot</option><option>Paid</option></select><label>Follow-up / next action</label><input name="next" placeholder="Follow up next week"><button type="submit">Save interview</button></form></div><div class="card"><h2>Validation standards</h2><p>Strong evidence: repeated pain, existing spending, a requested proposal, paid pilot or payment.</p><p>Weak evidence: “nice idea”, survey likes, friends saying they would use it.</p><p class="muted">Ask about the last time the problem happened, its cost, current process and who controls the budget.</p></div></div>
 <div class="card"><h2>Interview log</h2><div id="interviewList"></div></div>
@@ -69,7 +78,7 @@ footer{color:var(--muted);font-size:12px;margin-top:25px}
 <div class="two"><div class="card"><h2>Record payment / customer</h2><form id="saleForm"><label>Customer label</label><input name="customer" required placeholder="Customer 01"><label>Product / plan</label><input name="plan" placeholder="Starter plan"><div class="formgrid"><div><label>Monthly amount (₹)</label><input name="amount" type="number" min="0" required></div><div><label>Status</label><select name="status"><option>Paid</option><option>Trial</option><option>Pending</option><option>Churned</option></select></div></div><label>Payment date</label><input name="date" type="date"><button type="submit">Save customer</button></form></div><div class="card"><h2>Revenue target</h2><div class="metric green" id="revProgress">0%</div><div class="progress"><i id="revBar" style="width:0%"></i></div><p class="muted">Count only recurring revenue from active paying customers as MRR. Do not count one-time setup fees as MRR.</p></div></div>
 <div class="card"><h2>Customer revenue ledger</h2><div id="saleList"></div></div>
 </section>
-<footer>StartupOS v1 · Data is stored in this browser. Use Export backup regularly. Public research feed data is updated by GitHub Actions when configured.</footer>
+<footer>StartupOS v2 · Data is stored in this browser. Use Export backup regularly. Public research feed data is updated by GitHub Actions when configured.</footer>
 </main>
 <script>
 const KEY='startupos_v1_data';
@@ -92,7 +101,39 @@ function del(k,i){if(confirm('Delete this record?')){db[k].splice(i,1);save()}}
 document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));db.ideas.push(x);e.target.reset();save()});
 document.getElementById('interviewForm').addEventListener('submit',e=>{e.preventDefault();db.interviews.push(Object.fromEntries(new FormData(e.target)));e.target.reset();save()});
 document.getElementById('saleForm').addEventListener('submit',e=>{e.preventDefault();db.sales.push(Object.fromEntries(new FormData(e.target)));e.target.reset();save()});
-async function loadSignals(){try{const r=await fetch('./data/signals.json?'+Date.now());if(!r.ok)throw 0;const d=await r.json();document.getElementById('lastUpdated').textContent=d.updated_at?'Feed: '+new Date(d.updated_at).toLocaleString():'Feed loaded';document.getElementById('signalList').innerHTML=(d.items||[]).map(x=>`<div class="item"><span class="pill">${esc(x.topic)}</span><h3><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><div class="muted">${esc(x.source)} · ${esc(x.published||'')}</div><p>${esc(x.summary||'')}</p></div>`).join('')||'No current signals.'}catch(e){document.getElementById('lastUpdated').textContent='Feed not configured';document.getElementById('signalList').textContent='Publish the repository and run the Market Radar workflow to collect the first signals.'}}
+function signalCard(x){
+ const themes=(x.pain_themes||[]).join(' · ')||'No clear pain theme';
+ return `<div class="item"><div class="row"><span class="pill">${esc(x.topic)}</span><span class="pill">${esc(x.review_priority||'Review')} priority · ${Number(x.relevance_score||0)}/100</span></div><h3><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><div class="muted">${esc(x.source)} · ${esc(x.published||'Date unavailable')} · ${esc(themes)}</div><p>${esc(x.summary||'')}</p><small class="muted">${esc(x.evidence_type||'Public signal only')}</small></div>`;
+}
+async function loadSignals(){
+ try{
+  const r=await fetch('./data/signals.json?'+Date.now());if(!r.ok)throw Error('signals unavailable');
+  const d=await r.json();
+  document.getElementById('lastUpdated').textContent=d.updated_at?'Feed: '+new Date(d.updated_at).toLocaleString():'Feed loaded';
+  const items=d.items||[];
+  document.getElementById('signalList').innerHTML=items.length?items.map(signalCard).join(''):'No current signals.';
+ }catch(e){
+  document.getElementById('lastUpdated').textContent='Feed not configured';
+  document.getElementById('signalList').textContent='Run the Market Radar workflow to collect signals.';
+ }
+ try{
+  const rr=await fetch('./data/daily_report.json?'+Date.now());if(!rr.ok)throw Error('report unavailable');
+  const report=await rr.json();
+  document.getElementById('reportUpdated').textContent='Generated '+new Date(report.generated_at).toLocaleString();
+  document.getElementById('reportHeadline').textContent=report.headline||'Daily report';
+  document.getElementById('reportSummary').textContent=report.executive_summary||'';
+  document.getElementById('themeList').innerHTML=(report.theme_clusters||[]).map(t=>`<div class="item"><div class="row"><b>${esc(t.label)}</b><span class="pill">${t.signal_count} signals · ${esc(t.priority)}</span></div><p class="muted">${esc(t.interpretation)}</p>${(t.top_signals||[]).map(s=>`<div><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.title)}</a></div>`).join('')}</div>`).join('')||'No recurring themes found yet.';
+  document.getElementById('actionList').innerHTML=(report.recommended_actions||[]).map((x,i)=>`<div class="item"><span class="pill">Action ${i+1}</span> ${esc(x)}</div>`).join('');
+  document.getElementById('topSignals').innerHTML=(report.top_signals||[]).map(signalCard).join('')||'No high-priority signals in this run.';
+  document.getElementById('disproofList').innerHTML=(report.disproof_tests||[]).map(x=>`<div class="item">• ${esc(x)}</div>`).join('');
+  document.getElementById('limitsList').innerHTML=(report.limitations||[]).map(x=>`<div class="item">• ${esc(x)}</div>`).join('');
+ }catch(e){
+  document.getElementById('reportUpdated').textContent='Report not yet available';
+  document.getElementById('reportHeadline').textContent='Run the StartupOS Market Radar workflow to generate the first daily report.';
+  document.getElementById('reportSummary').textContent='The report is generated automatically from collected RSS signals; no paid AI API is used.';
+  ['themeList','actionList','topSignals','disproofList','limitsList'].forEach(id=>document.getElementById(id).textContent='Daily report will appear after the next successful workflow run.');
+ }
+}
 function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='startupos-backup.json';a.click();URL.revokeObjectURL(a.href)}
 render();loadSignals();
 </script>
