@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T05:03:21.846619+00:00",
-  "headline": "77 fresh unique signals screened across 12 India-focused customer segments",
-  "executive_summary": "Screened 78 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
+  "generated_at": "2026-12-24T05:07:13.143679+00:00",
+  "headline": "78 fresh unique signals screened across 12 India-focused customer segments",
+  "executive_summary": "Screened 79 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
   "top_signals": [
     {
       "topic": "Financial operations",
@@ -50,9 +50,9 @@
   ],
   "theme_clusters": [],
   "collection_quality": {
-    "total_collected": 78,
-    "fresh_articles": 78,
-    "unique_articles": 77,
+    "total_collected": 79,
+    "fresh_articles": 79,
+    "unique_articles": 78,
     "problem_signals": 1,
     "stale_excluded": 0,
     "undated_excluded": 0,
