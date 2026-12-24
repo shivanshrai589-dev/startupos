@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T05:07:13.143679+00:00",
-  "headline": "78 fresh unique signals screened across 12 India-focused customer segments",
-  "executive_summary": "Screened 79 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
+  "generated_at": "2026-12-24T10:54:02.282008+00:00",
+  "headline": "67 fresh unique signals screened across 12 India-focused customer segments",
+  "executive_summary": "Screened 68 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
   "top_signals": [
     {
       "topic": "Financial operations",
@@ -42,7 +42,7 @@
       "evidence_indicators": [],
       "market_indicators": [],
       "promotional_indicators": [],
-      "freshness_days": 8.8,
+      "freshness_days": 9.0,
       "review_priority": "Low",
       "selection_reason": "Classification: potential_problem_signal. Direct headline pain phrases: ['delayed payments']. Headline buyer indicators: ['msme']. Guide indicators: none.",
       "evidence_type": "Automated public-source screening lead. Verify the original article and interview affected customers; this is not proof of demand or willingness to pay."
@@ -50,14 +50,14 @@
   ],
   "theme_clusters": [],
   "collection_quality": {
-    "total_collected": 79,
-    "fresh_articles": 79,
-    "unique_articles": 78,
+    "total_collected": 68,
+    "fresh_articles": 68,
+    "unique_articles": 67,
     "problem_signals": 1,
     "stale_excluded": 0,
     "undated_excluded": 0,
     "duplicates_removed": 1,
-    "feed_errors": 0
+    "feed_errors": 1
   },
   "recommended_actions": [
     "Start with a problem signal that names a specific customer segment.",
@@ -84,5 +84,10 @@
     "Market size, competitor pricing and willingness to pay are not established.",
     "Scores are screening indicators, not probabilities of startup success."
   ],
-  "feed_errors": []
+  "feed_errors": [
+    {
+      "topic": "Construction",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ]
 }
