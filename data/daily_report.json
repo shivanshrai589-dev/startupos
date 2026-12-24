@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-24T04:57:34.208792+00:00",
+  "headline": "79 fresh unique signals screened across 12 India-focused customer segments",
+  "executive_summary": "Screened 80 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
+  "top_signals": [
+    {
+      "topic": "Financial operations",
+      "title": "Why Delayed Payments Remain One Of The Biggest Challenges For Indian MSMEs - LawChakra",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPU0FsS014Vm8yN0ZhSXk5OFFDa0c5LV92V21jZDU4NjF4aVVJUVNTOU1haktHamc5N2ZQUlJfTmZZcktCd3d2ODllamItTlMxMmtfUm1fdWYxVW95QnFzOTVBVmpnUC05aDlmcUZOSTNPLXVJS2QwTkt3LVgtUFVfNThZUDViZEp0UUE?oc=5",
+      "summary": "Why Delayed Payments Remain One Of The Biggest Challenges For Indian MSMEs LawChakra",
+      "published": "Tue, 15 Dec 2026 09:56:41 GMT",
+      "source": "Google News RSS",
+      "pain_themes": [],
+      "relevance_score": 34,
+      "problem_score": 34,
+      "market_score": 2,
+      "classification": "potential_problem_signal",
+      "score_breakdown": {
+        "direct_pain_headline": 25,
+        "buyer_clarity": 7,
+        "pain_themes": 0,
+        "evidence_language": 0,
+        "freshness": 2,
+        "promotional_penalty": 0,
+        "noise_penalty": 0
+      },
+      "buyer_indicators": [
+        "msme"
+      ],
+      "title_buyer_indicators": [
+        "msme"
+      ],
+      "problem_indicators": [
+        "challenge",
+        "challenges",
+        "delay",
+        "delayed"
+      ],
+      "direct_pain_indicators": [
+        "delayed payments"
+      ],
+      "evidence_indicators": [],
+      "market_indicators": [],
+      "promotional_indicators": [],
+      "freshness_days": 8.8,
+      "review_priority": "Low",
+      "selection_reason": "Classification: potential_problem_signal. Direct headline pain phrases: ['delayed payments']. Headline buyer indicators: ['msme']. Guide indicators: none.",
+      "evidence_type": "Automated public-source screening lead. Verify the original article and interview affected customers; this is not proof of demand or willingness to pay."
+    }
+  ],
+  "theme_clusters": [],
+  "collection_quality": {
+    "total_collected": 80,
+    "fresh_articles": 80,
+    "unique_articles": 79,
+    "problem_signals": 1,
+    "stale_excluded": 0,
+    "undated_excluded": 0,
+    "duplicates_removed": 1,
+    "feed_errors": 0
+  },
+  "recommended_actions": [
+    "Start with a problem signal that names a specific customer segment.",
+    "Open the original article and verify what actually happened.",
+    "Interview five people who experience the problem.",
+    "Ask about the last incident, frequency, financial impact and workaround.",
+    "Identify who controls the budget and who would approve a purchase.",
+    "Compare existing alternatives, including spreadsheets and informal workarounds.",
+    "Seek a concrete next step such as a pilot, proposal request or paid commitment."
+  ],
+  "disproof_tests": [
+    "The problem is rare or has little financial impact.",
+    "Customers are satisfied with their existing workaround.",
+    "The person experiencing the problem cannot influence purchasing.",
+    "A competing product already solves the problem affordably.",
+    "No buyer agrees to a concrete next step after a relevant demonstration."
+  ],
+  "limitations": [
+    "Google News RSS does not represent all Indian businesses or customer groups.",
+    "Keyword matching cannot reliably understand context, sarcasm or article quality.",
+    "A news article may describe a trend without identifying a purchasable problem.",
+    "Evidence-language matches do not verify the underlying research.",
+    "Promotional content may still pass the filters.",
+    "Market size, competitor pricing and willingness to pay are not established.",
+    "Scores are screening indicators, not probabilities of startup success."
+  ],
+  "feed_errors": []
+}
