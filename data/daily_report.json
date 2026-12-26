@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-25T11:02:02.136952+00:00",
-  "headline": "75 fresh unique signals screened across 12 India-focused customer segments",
-  "executive_summary": "Screened 76 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
+  "generated_at": "2026-12-26T10:34:07.009027+00:00",
+  "headline": "72 fresh unique signals screened across 12 India-focused customer segments",
+  "executive_summary": "Screened 73 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
   "top_signals": [
     {
       "topic": "Financial operations",
       "title": "Why Delayed Payments Remain One Of The Biggest Challenges For Indian MSMEs - LawChakra",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPU0FsS014Vm8yN0ZhSXk5OFFDa0c5LV92V21jZDU4NjF4aVVJUVNTOU1haktHamc5N2ZQUlJfTmZZcktCd3d2ODllamItTlMxMmtfUm1fdWYxVW95QnFzOTVBVmpnUC05aDlmcUZOSTNPLXVJS2QwTkt3LVgtUFVfNThZUDViZEp0UUE?oc=5",
       "summary": "Why Delayed Payments Remain One Of The Biggest Challenges For Indian MSMEs LawChakra",
-      "published": "Tue, 15 Dec 2026 09:56:41 GMT",
+      "published": "Tue, 15 Dec 2026 08:00:00 GMT",
       "source": "Google News RSS",
       "pain_themes": [],
       "relevance_score": 34,
@@ -42,7 +42,7 @@
       "evidence_indicators": [],
       "market_indicators": [],
       "promotional_indicators": [],
-      "freshness_days": 10.0,
+      "freshness_days": 11.1,
       "review_priority": "Low",
       "selection_reason": "Classification: potential_problem_signal. Direct headline pain phrases: ['delayed payments']. Headline buyer indicators: ['msme']. Guide indicators: none.",
       "evidence_type": "Automated public-source screening lead. Verify the original article and interview affected customers; this is not proof of demand or willingness to pay."
@@ -50,9 +50,9 @@
   ],
   "theme_clusters": [],
   "collection_quality": {
-    "total_collected": 76,
-    "fresh_articles": 76,
-    "unique_articles": 75,
+    "total_collected": 73,
+    "fresh_articles": 73,
+    "unique_articles": 72,
     "problem_signals": 1,
     "stale_excluded": 0,
     "undated_excluded": 0,
