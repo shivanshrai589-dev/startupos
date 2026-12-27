@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T10:34:07.009027+00:00",
-  "headline": "72 fresh unique signals screened across 12 India-focused customer segments",
+  "generated_at": "2026-12-27T10:41:21.928640+00:00",
+  "headline": "73 fresh unique signals screened across 12 India-focused customer segments",
   "executive_summary": "Screened 73 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
   "top_signals": [
     {
@@ -42,7 +42,7 @@
       "evidence_indicators": [],
       "market_indicators": [],
       "promotional_indicators": [],
-      "freshness_days": 11.1,
+      "freshness_days": 12.1,
       "review_priority": "Low",
       "selection_reason": "Classification: potential_problem_signal. Direct headline pain phrases: ['delayed payments']. Headline buyer indicators: ['msme']. Guide indicators: none.",
       "evidence_type": "Automated public-source screening lead. Verify the original article and interview affected customers; this is not proof of demand or willingness to pay."
@@ -52,11 +52,11 @@
   "collection_quality": {
     "total_collected": 73,
     "fresh_articles": 73,
-    "unique_articles": 72,
+    "unique_articles": 73,
     "problem_signals": 1,
     "stale_excluded": 0,
     "undated_excluded": 0,
-    "duplicates_removed": 1,
+    "duplicates_removed": 0,
     "feed_errors": 0
   },
   "recommended_actions": [
