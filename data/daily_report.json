@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T12:22:05.164932+00:00",
-  "headline": "70 fresh unique signals screened across 12 India-focused customer segments",
-  "executive_summary": "Screened 70 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
+  "generated_at": "2026-12-29T11:35:05.642710+00:00",
+  "headline": "74 fresh unique signals screened across 12 India-focused customer segments",
+  "executive_summary": "Screened 74 articles and identified 1 possible problem-related signals. These are research leads, not proof of customer demand.",
   "top_signals": [
     {
       "topic": "Financial operations",
@@ -11,16 +11,16 @@
       "published": "Tue, 15 Dec 2026 08:00:00 GMT",
       "source": "Google News RSS",
       "pain_themes": [],
-      "relevance_score": 34,
-      "problem_score": 34,
-      "market_score": 2,
+      "relevance_score": 33,
+      "problem_score": 33,
+      "market_score": 1,
       "classification": "potential_problem_signal",
       "score_breakdown": {
         "direct_pain_headline": 25,
         "buyer_clarity": 7,
         "pain_themes": 0,
         "evidence_language": 0,
-        "freshness": 2,
+        "freshness": 1,
         "promotional_penalty": 0,
         "noise_penalty": 0
       },
@@ -42,7 +42,7 @@
       "evidence_indicators": [],
       "market_indicators": [],
       "promotional_indicators": [],
-      "freshness_days": 13.2,
+      "freshness_days": 14.1,
       "review_priority": "Low",
       "selection_reason": "Classification: potential_problem_signal. Direct headline pain phrases: ['delayed payments']. Headline buyer indicators: ['msme']. Guide indicators: none.",
       "evidence_type": "Automated public-source screening lead. Verify the original article and interview affected customers; this is not proof of demand or willingness to pay."
@@ -50,9 +50,9 @@
   ],
   "theme_clusters": [],
   "collection_quality": {
-    "total_collected": 70,
-    "fresh_articles": 70,
-    "unique_articles": 70,
+    "total_collected": 74,
+    "fresh_articles": 74,
+    "unique_articles": 74,
     "problem_signals": 1,
     "stale_excluded": 0,
     "undated_excluded": 0,
